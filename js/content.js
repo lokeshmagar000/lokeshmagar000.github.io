@@ -116,13 +116,15 @@ export const PROJECTS = [
       ne: "म्याक र एन्ड्रोइडको एप जोडी, जसले तपाईंको फोन र म्याकलाई एउटै इकोसिस्टमझैँ सँगै काम गराउँछ।",
     },
     features: {
-      en: ["Real notification sync", "Fast file sending", "Dynamic Island–style pop-up on Android", "Apple-style Liquid Glass design"],
-      ne: ["वास्तविक नोटिफिकेसन सिङ्क", "छिटो फाइल पठाउने सुविधा", "एन्ड्रोइडमा डाइनामिक आइल्यान्ड शैलीको पप-अप", "एप्पल शैलीको Liquid Glass डिजाइन"],
+      en: ["Dynamic Island in the MacBook notch", "Fast file sending over Wi-Fi or USB cable", "Pause, resume and cancel transfers — an interrupted file continues where it stopped", "Edge send: drag files across the screen edge between phone and Mac", "Clipboard sync both ways", "Dynamic Island–style pop-up on Android"],
+      ne: ["म्याकबुकको नचमा डाइनामिक आइल्यान्ड", "Wi-Fi वा USB केबलबाट छिटो फाइल पठाउने सुविधा", "फाइल पठाउँदा रोक्ने, फेरि सुरु गर्ने र रद्द गर्ने — बीचमा रोकिएको फाइल त्यहीँबाट अघि बढ्छ", "एज सेन्ड: फोन र म्याकबीच स्क्रिनको किनाराबाट फाइल तान्नुहोस्", "दुवैतर्फ क्लिपबोर्ड सिङ्क", "एन्ड्रोइडमा डाइनामिक आइल्यान्ड शैलीको पप-अप"],
     },
     screenshots: [
-      "images/rokaconnect/android-home.webp",
-      "images/rokaconnect/android-portal.webp",
-      "images/rokaconnect/mac-settings.webp",
+      "images/rokaconnect/mac-pause.jpg",
+      "images/rokaconnect/android-pause.jpg",
+      "images/rokaconnect/mac-edge-glow.jpg",
+      "images/rokaconnect/android-edge-hold.jpg",
+      "images/rokaconnect/android-home-v14.jpg",
     ],
     links: [
       { label: "GitHub", url: "https://github.com/lokeshmagar000/Rokaconnect" },
