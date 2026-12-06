@@ -5,7 +5,7 @@
    5. scroll animations   6. contact email
    ========================================================== */
 
-import { SITE, TEXT, PROJECTS } from "./content.js?v=20261206a";
+import { SITE, TEXT, PROJECTS } from "./content.js?v=20261206b";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -48,12 +48,28 @@ function switchLanguage(next) {
 }
 $$(".lang button").forEach((b) => b.addEventListener("click", () => switchLanguage(b.dataset.lang)));
 
-/* ---------- 2. THEME (light / dark) ---------- */
-$("#themeBtn").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+/* ---------- 2. THEME (light / dark) ----------
+   In browsers that support it, the new theme spreads out in a circle
+   from the button (View Transitions API). Others get a soft colour fade. */
+const themeBtn = $("#themeBtn");
+function setTheme(next) {
   document.documentElement.dataset.theme = next;
   store.set("theme", next);
-  window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#171814" : "#F5F1E8");
+}
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduce) { setTheme(next); return; }
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => setTheme(next)).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(.22,.8,.24,1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  }).catch(() => {});
 });
 
 /* ---------- 3. MENU ---------- */

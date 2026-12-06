@@ -133,14 +133,51 @@ a.pill:hover { background: var(--raised); border-color: var(--muted); }
 }
 .nav-links a:hover, .nav-links a.active { background: var(--raised); }
 .nav-tools { display: flex; align-items: center; gap: 8px; }
-.lang { display: flex; }
-.lang button, .theme-btn {
-  min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px;
-  font-size: 14px; font-weight: 600; color: var(--muted);
+/* Language: bordered segmented control; the gold-edged thumb slides */
+.lang {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 3px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--subtle);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+}
+.lang button {
+  position: relative; z-index: 1; min-width: 44px; min-height: 38px; padding: 0 12px;
+  border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted);
+  transition: color .3s var(--ease);
 }
 .lang button[aria-pressed="true"] { color: var(--text); }
-.theme-btn:hover, .lang button:hover { background: var(--raised); color: var(--text); }
-[data-theme="dark"] .to-dark, [data-theme="light"] .to-light { display: none; }
+.lang button:not([aria-pressed="true"]):hover { color: var(--text); }
+.lang-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 999px; background: var(--raised);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--border));
+  box-shadow: 0 2px 8px rgba(0,0,0,.25), inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
+  transition: transform .45s cubic-bezier(.34, 1.4, .5, 1);
+}
+html[lang="ne"] .lang-thumb { transform: translateX(100%); }
+
+/* Theme: round bordered icon button, icons rotate + morph */
+.theme-btn {
+  position: relative; width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--subtle); color: var(--text);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+  transition: border-color .3s, background-color .3s, transform .2s var(--ease);
+}
+.theme-btn:hover { border-color: color-mix(in srgb, var(--gold) 60%, var(--border)); }
+.theme-btn:active { transform: scale(.94); }
+.theme-btn svg {
+  grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round;
+  transition: transform .55s cubic-bezier(.34, 1.4, .5, 1), opacity .3s var(--ease);
+}
+.theme-btn .icon-moon { fill: currentColor; stroke: none; }
+.theme-btn .icon-sun { color: var(--gold); }
+[data-theme="dark"]  .theme-btn .icon-moon { opacity: 0; transform: rotate(-90deg) scale(.4); }
+[data-theme="light"] .theme-btn .icon-sun  { opacity: 0; transform: rotate(90deg) scale(.4); }
+
+/* Smooth theme change: circle reveal from the button (View Transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
 .menu-btn { display: none; position: relative; width: 44px; height: 44px; border-radius: 8px; }
 .menu-btn span { position: absolute; left: 12px; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease); }
 .menu-btn span:first-child { transform: translateY(-4px); }

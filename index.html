@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=20261206a">
+  <link rel="stylesheet" href="css/style.css?v=20261206b">
 </head>
 <body>
 
@@ -45,15 +45,16 @@
     </nav>
 
     <div class="nav-tools">
-      <!-- Language switch: EN | ने -->
+      <!-- Language switch: segmented control with a sliding highlight -->
       <div class="lang" role="group" aria-label="Language">
+        <span class="lang-thumb" aria-hidden="true"></span>
         <button data-lang="en" aria-pressed="true">EN</button>
         <button data-lang="ne" aria-pressed="false">ने</button>
       </div>
-      <!-- Theme switch: shows the mode you can switch TO -->
+      <!-- Theme switch: icon only (sun in dark mode, moon in light mode) -->
       <button class="theme-btn" id="themeBtn" data-i18n-aria="themeLabel" aria-label="Switch light / dark mode">
-        <span class="to-light" data-i18n="toLight">Light</span>
-        <span class="to-dark" data-i18n="toDark">Dark</span>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.2 8.2 0 0 1 9.4 3.8a8.2 8.2 0 1 0 10.8 10.8z"/></svg>
       </button>
       <!-- Phone menu button -->
       <button class="menu-btn" id="menuBtn" data-i18n-aria="menuLabel" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -134,6 +135,6 @@
 
   <noscript><p class="noscript">Please turn on JavaScript to see all of this site.</p></noscript>
 
-  <script type="module" src="js/main.js?v=20261206a"></script>
+  <script type="module" src="js/main.js?v=20261206b"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ export const SITE = {
 /* ---------- Text for the whole page, in both languages ---------- */
 export const TEXT = {
   en: {
-    navHome: "Home", navProjects: "Projects", navAbout: "About", navContact: "Contact", fromLine: "From Dang, Nepal", toLight: "Light", toDark: "Dark",
+    navHome: "Home", navProjects: "Projects", navAbout: "About", navContact: "Contact", fromLine: "From Dang, Nepal",
     name: "Lok Bahadur Roka Magar",
     tagline: "App Developer & AI Content Creator from Nepal",
     intro: "I build apps for Mac and Android, and create AI-powered fact videos in Nepali and English.",
@@ -50,7 +50,7 @@ export const TEXT = {
     themeLabel: "Switch light / dark mode", menuLabel: "Open menu", closeLabel: "Close",
   },
   ne: {
-    navHome: "गृहपृष्ठ", navProjects: "प्रोजेक्टहरू", navAbout: "मेरो बारेमा", navContact: "सम्पर्क", fromLine: "दाङ, नेपालबाट", toLight: "लाइट", toDark: "डार्क",
+    navHome: "गृहपृष्ठ", navProjects: "प्रोजेक्टहरू", navAbout: "मेरो बारेमा", navContact: "सम्पर्क", fromLine: "दाङ, नेपालबाट",
     name: "लोक बहादुर रोका मगर",
     tagline: "नेपालका एप डेभलपर तथा एआई कन्टेन्ट क्रिएटर",
     intro: "म म्याक र एन्ड्रोइडका लागि एपहरू बनाउँछु, र नेपाली तथा अंग्रेजीमा एआईको सहायताले तथ्य भिडियोहरू सिर्जना गर्छु।",
