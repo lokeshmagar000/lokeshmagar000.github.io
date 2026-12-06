@@ -27,7 +27,7 @@ export const SITE = {
 /* ---------- Text for the whole page, in both languages ---------- */
 export const TEXT = {
   en: {
-    navHome: "Home", navProjects: "Projects", navAbout: "About", navContact: "Contact",
+    navHome: "Home", navProjects: "Projects", navAbout: "About", navContact: "Contact", fromLine: "From Dang, Nepal", toLight: "Light", toDark: "Dark",
     name: "Lok Bahadur Roka Magar",
     tagline: "App Developer & AI Content Creator from Nepal",
     intro: "I build apps for Mac and Android, and create AI-powered fact videos in Nepali and English.",
@@ -38,7 +38,7 @@ export const TEXT = {
     aboutTitle: "About me",
     // ✍️ YOUR BIO: replace this text with your own words.
     bio: "App developer and AI content creator from Nepal. I build fast, beautiful apps for Mac and Android, and make fact videos in Nepali and English. My goal is to build world-class apps from Nepal and share knowledge in my own language.",
-    aboutFrom: "From Dang, Nepal 🇳🇵",
+    aboutFrom: "From Dang, Nepal",
     findMe: "Find me online",
     contactTitle: "Let's talk", contactSub: "Have an idea or a question? Email me.",
     fName: "Name", fEmail: "Email", fMessage: "Message", fSend: "Send message",
@@ -50,7 +50,7 @@ export const TEXT = {
     themeLabel: "Switch light / dark mode", menuLabel: "Open menu", closeLabel: "Close",
   },
   ne: {
-    navHome: "गृहपृष्ठ", navProjects: "प्रोजेक्टहरू", navAbout: "मेरो बारेमा", navContact: "सम्पर्क",
+    navHome: "गृहपृष्ठ", navProjects: "प्रोजेक्टहरू", navAbout: "मेरो बारेमा", navContact: "सम्पर्क", fromLine: "दाङ, नेपालबाट", toLight: "लाइट", toDark: "डार्क",
     name: "लोक बहादुर रोका मगर",
     tagline: "नेपालका एप डेभलपर तथा एआई कन्टेन्ट क्रिएटर",
     intro: "म म्याक र एन्ड्रोइडका लागि एपहरू बनाउँछु, र नेपाली तथा अंग्रेजीमा एआईको सहायताले तथ्य भिडियोहरू सिर्जना गर्छु।",
@@ -61,7 +61,7 @@ export const TEXT = {
     aboutTitle: "मेरो बारेमा",
     // ✍️ तपाईंको परिचय: यो लेख आफ्नै शब्दमा बदल्नुहोस्।
     bio: "नेपालका एप डेभलपर तथा एआई कन्टेन्ट क्रिएटर। म म्याक र एन्ड्रोइडका लागि छिटो र सुन्दर एपहरू बनाउँछु, र नेपाली तथा अंग्रेजीमा तथ्य भिडियोहरू बनाउँछु। नेपालबाट विश्वस्तरीय एपहरू बनाउने र आफ्नै भाषामा ज्ञान बाँड्ने मेरो लक्ष्य हो।",
-    aboutFrom: "दाङ, नेपालबाट 🇳🇵",
+    aboutFrom: "दाङ, नेपालबाट",
     findMe: "अनलाइनमा भेट्नुहोस्",
     contactTitle: "कुरा गरौँ", contactSub: "कुनै विचार वा प्रश्न छ? मलाई इमेल गर्नुहोस्।",
     fName: "नाम", fEmail: "इमेल", fMessage: "सन्देश", fSend: "सन्देश पठाउनुहोस्",
@@ -84,6 +84,9 @@ export const PROJECTS = [
     name: "RokaPlayer",
     icon: "images/rokaplayer/icon.webp",
     accent: "#e5484d",
+    tint: "strong",
+    mac: "images/rokaplayer/player.webp",     // shown inside the MacBook
+    phone: "images/rokaplayer/library.webp",  // shown inside the phone
     tagline: { en: "Big movies. True HDR.", ne: "ठूला चलचित्र। साँचो HDR।" },
     desc: {
       en: "A native video player for Mac and Android, made for big, high-quality movies. The Android version can even play big files on phones without hardware support.",
@@ -110,6 +113,9 @@ export const PROJECTS = [
     name: "RokaConnect",
     icon: "images/rokaconnect/icon.webp",
     accent: "#3e8bff",
+    tint: "blue",
+    mac: "images/rokaconnect/mac-pause.jpg",
+    phone: "images/rokaconnect/android-home-v14.jpg",
     tagline: { en: "Your phone and Mac, together.", ne: "तपाईंको फोन र म्याक, सँगसँगै।" },
     desc: {
       en: "A Mac + Android app pair that makes your phone and Mac work together like one ecosystem.",
@@ -135,6 +141,7 @@ export const PROJECTS = [
     name: "Namaste Facts",
     icon: "images/namaste-facts/icon.webp",
     accent: "#f5a623",
+    tint: "gold",
     live: true, // shows a green "Live" badge on the card
     tagline: { en: "Small facts, big wonder", ne: "सानो तथ्य, ठूलो अचम्म" },
     desc: {

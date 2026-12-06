@@ -1,11 +1,11 @@
 /* ==========================================================
    main.js — makes the page work
    1. language switch   2. theme switch   3. menu
-   4. builds project cards   5. screenshot viewer
-   6. scroll animations   7. contact form   8. starts the 3D
+   4. builds project chapters (device mockups)
+   5. scroll animations   6. contact email
    ========================================================== */
 
-import { SITE, TEXT, PROJECTS } from "./content.js?v=20261203a";
+import { SITE, TEXT, PROJECTS } from "./content.js?v=20261206a";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -64,7 +64,7 @@ function setMenu(open) {
 }
 menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
 $$(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { setMenu(false); closeLightbox(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
 // Glass menu bar after scrolling + highlight the section you are in
 const nav = $("#nav");
@@ -90,84 +90,59 @@ if (SITE.photo) {
 }
 $("#socialLinks").innerHTML = SITE.social
   .filter((s) => safeUrl(s.url))
-  .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`)
+  .map((s) => `<a class="pill" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`)
   .join("");
 
-/* ---------- 4. PROJECT CARDS ---------- */
+/* ---------- 4. PROJECT CHAPTERS ---------- */
 function linkButtons(p) {
-  return p.links.map((l) => {
-    // Namaste Facts style: one platform, Nepali + English channels
+  return p.links.map((l, i) => {
+    // Namaste Facts style: one platform, Nepali + English pages
     if ("ne" in l || "en" in l) {
       const chip = (code, url) => safeUrl(url)
-        ? `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener">${code}</a>`
+        ? `<a class="chip" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(l.label)} ${code === "EN" ? "English" : "Nepali"}">${code}</a>`
         : `<span class="chip" title="${esc(t("comingSoon"))}">${code}</span>`;
-      return `<div class="p-platform">${esc(l.label)} ${chip("ने", l.ne)} ${chip("EN", l.en)}</div>`;
+      return `<span class="pill">${esc(l.label)} ${chip("ने", l.ne)} ${chip("EN", l.en)}</span>`;
     }
-    // Normal app: one button per platform
+    // Normal app: first link is the main (gold) button
     const url = safeUrl(l.url);
     return url
-      ? `<a class="p-link" href="${esc(url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
-      : `<span class="p-link soon">${esc(l.label)}<small>· ${esc(t("comingSoon"))}</small></span>`;
+      ? `<a class="btn ${i === 0 ? "primary" : "secondary"}" href="${esc(url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+      : `<span class="btn secondary" aria-disabled="true">${esc(l.label)} · ${esc(t("comingSoon"))}</span>`;
   }).join("");
 }
 
-function gallery(p) {
-  if (p.screenshots.length) {
-    return p.screenshots.map((src, i) =>
-      `<button type="button" data-full="${esc(src)}" aria-label="${esc(p.name)} screenshot ${i + 1}">
-         <img src="${esc(src)}" alt="${esc(p.name)} screenshot ${i + 1}" loading="lazy" decoding="async">
-       </button>`).join("");
+// Right side of a chapter: MacBook + phone mockups, or brand artwork
+function stage(p) {
+  if (p.mac || p.phone) {
+    return `
+      ${p.mac ? `<div class="mac"><div class="mac-screen"><img src="${esc(p.mac)}" alt="${esc(p.name)} on Mac" loading="lazy" decoding="async"></div><div class="mac-base"></div></div>` : ""}
+      ${p.phone ? `<div class="phone"><div class="phone-screen"><img src="${esc(p.phone)}" alt="${esc(p.name)} on Android" loading="lazy" decoding="async"></div></div>` : ""}`;
   }
-  // No screenshots yet: show the logo (if any) or a friendly placeholder
-  if (p.icon) {
-    return `<div class="shot-empty logo"><div><img src="${esc(p.icon)}" alt="${esc(p.name)} logo" loading="lazy">${esc(t("screenshotsSoon"))}</div></div>`;
-  }
-  return `<div class="shot-empty">${esc(t("screenshotsSoon"))}</div>`;
+  return `<div class="brand-art"><img src="${esc(p.icon)}" alt="${esc(p.name)} logo" loading="lazy"><p>${esc(p.tagline.ne)}</p></div>`;
 }
 
 function renderProjects() {
   $("#projectList").innerHTML = PROJECTS.map((p) => `
-    <article class="project glass reveal" id="p-${esc(p.id)}" style="--accent:${esc(p.accent)}">
-      <div class="p-info">
-        <div class="p-head">
-          <div class="p-icon">${p.icon ? `<img src="${esc(p.icon)}" alt="" loading="lazy">` : esc(p.name[0])}</div>
-          <div>
-            <h3>${esc(p.name)}${p.live ? `<span class="badge live">${esc(t("live"))}</span>` : p.comingSoon ? `<span class="badge">${esc(t("comingSoon"))}</span>` : ""}</h3>
-            <p class="p-tagline">${esc(p.tagline[lang])}</p>
-          </div>
+    <article class="project reveal" id="p-${esc(p.id)}" style="--accent:${esc(p.accent)}">
+      <div class="p-copy">
+        <div class="p-identity">
+          ${p.icon ? `<img src="${esc(p.icon)}" alt="" loading="lazy">` : ""}
+          <span class="label">${esc(p.name)}</span>
+          ${p.live ? `<span class="badge-live">${esc(t("live"))}</span>` : ""}
         </div>
-        <p class="p-desc">${esc(p.desc[lang])}</p>
-        <p class="p-label" style="margin-top:22px">${esc(t("features"))}</p>
+        <h3 class="h3">${esc(p.tagline[lang])}</h3>
+        <p class="body muted">${esc(p.desc[lang])}</p>
+        <p class="p-kicker">${esc(t("features"))}</p>
         <ul class="p-features">${p.features[lang].map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-        <p class="p-label">${esc(t("getIt"))}</p>
+        <p class="p-kicker">${esc(t("getIt"))}</p>
         <div class="p-links">${linkButtons(p)}</div>
       </div>
-      <div class="gallery">${gallery(p)}</div>
+      <div class="p-stage tint-${esc(p.tint || "strong")}">${stage(p)}</div>
     </article>`).join("");
   observeReveals();
 }
 
-/* ---------- 5. SCREENSHOT VIEWER (lightbox) ---------- */
-const lightbox = $("#lightbox");
-let lastFocus = null;
-$("#projectList").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-full]");
-  if (!btn) return;
-  lastFocus = btn;
-  $("#lbImg").src = btn.dataset.full;
-  $("#lbImg").alt = btn.getAttribute("aria-label");
-  lightbox.hidden = false;
-  $("#lbClose").focus();
-});
-function closeLightbox() {
-  if (lightbox.hidden) return;
-  lightbox.hidden = true;
-  lastFocus?.focus();
-}
-$("#lbClose").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-
-/* ---------- 6. SCROLL ANIMATIONS ---------- */
+/* ---------- 5. SCROLL ANIMATIONS ---------- */
 const revealer = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("visible"); revealer.unobserve(en.target); }
@@ -177,7 +152,7 @@ function observeReveals() {
   $$(".reveal:not(.visible)").forEach((el) => revealer.observe(el));
 }
 
-/* ---------- 7. CONTACT EMAIL ---------- */
+/* ---------- 6. CONTACT EMAIL ---------- */
 const emailLink = $("#emailLink");
 if (emailLink && SITE.email) {
   emailLink.href = "mailto:" + SITE.email;
@@ -187,10 +162,3 @@ if (emailLink && SITE.email) {
 /* ---------- START ---------- */
 applyLanguage();
 observeReveals();
-
-/* ---------- 8. 3D HERO ----------
-   Loaded separately so the page shows fast. If 3D cannot run,
-   the soft glow (.hero-fallback) stays instead. */
-import("./hero3d.min.js?v=20261203a")
-  .then((m) => m.startHero($("#hero3d")))
-  .catch(() => { $("#hero3d").remove(); });
