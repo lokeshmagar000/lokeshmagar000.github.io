@@ -97,12 +97,13 @@ export const PROJECTS = [
       ne: ["ठूला 4K/8K MKV फाइलहरू सहजै चलाउँछ", "साँचो HDR र Dolby Vision", "धेरै अडियो र सबटाइटल भाषाहरू", "पोस्टर र टिभी सो पेजसहितको मिडिया लाइब्रेरी", "सफा, एप्पल शैलीको Liquid Glass डिजाइन"],
     },
     screenshots: [
-      "images/rokaplayer/library.webp",
       "images/rokaplayer/player.webp",
-      "images/rokaplayer/audio.webp",
+      "images/rokaplayer/library.webp",
+      "images/rokaplayer/mac-player.webp",
       "images/rokaplayer/hw-sw.webp",
-      "images/rokaplayer/info.webp",
+      "images/rokaplayer/audio.webp",
       "images/rokaplayer/settings.webp",
+      "images/rokaplayer/info.webp",
     ],
     links: [
       { label: "Website & download", url: "https://rokaplayer-da765.web.app" },

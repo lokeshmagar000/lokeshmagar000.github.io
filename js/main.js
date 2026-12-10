@@ -5,7 +5,7 @@
    5. scroll animations   6. contact email
    ========================================================== */
 
-import { SITE, TEXT, PROJECTS } from "./content.js?v=20261206b";
+import { SITE, TEXT, PROJECTS } from "./content.js?v=20261210a";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -137,6 +137,36 @@ function stage(p) {
   return `<div class="brand-art"><img src="${esc(p.icon)}" alt="${esc(p.name)} logo" loading="lazy"><p>${esc(p.tagline.ne)}</p></div>`;
 }
 
+// Screenshot slider: moves left to right by itself, with arrows, dots and a counter
+function shotsSlider(p) {
+  if (!p.screenshots || !p.screenshots.length) return "";
+  return `
+    <div class="shots reveal" data-shots style="--accent:${esc(p.accent)}">
+      <div class="shots-track">${p.screenshots.map((src, i) => `<figure class="shot"><img src="${esc(src)}" alt="${esc(p.name)} screen ${i + 1}" decoding="async" ${i < 2 ? "" : 'loading="lazy"'}></figure>`).join("")}</div>
+      <div class="shots-bar">
+        <button type="button" class="shots-btn" data-dir="-1" aria-label="Previous screen">&larr;</button>
+        <span class="shots-count">1 / ${p.screenshots.length}</span>
+        <div class="shots-dots">${p.screenshots.map(() => "<i></i>").join("")}</div>
+        <button type="button" class="shots-btn" data-dir="1" aria-label="Next screen">&rarr;</button>
+      </div>
+    </div>`;
+}
+function initSliders() {
+  $$("[data-shots]").forEach((box) => {
+    const track = box.querySelector(".shots-track"), items = [...track.children], dots = [...box.querySelectorAll(".shots-dots i")], count = box.querySelector(".shots-count");
+    const here = () => { const mid = track.scrollLeft + track.clientWidth / 2; let b = 0, d = 1e9; items.forEach((el, i) => { const x = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (x < d) { d = x; b = i; } }); return b; };
+    const go = (i) => { const el = items[(i + items.length) % items.length]; track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: "smooth" }); };
+    const mark = () => { const i = here(); dots.forEach((e, k) => e.classList.toggle("on", k === i)); count.textContent = `${i + 1} / ${items.length}`; };
+    track.addEventListener("scroll", mark, { passive: true }); mark();
+    box.querySelectorAll(".shots-btn").forEach((b) => b.addEventListener("click", () => go(here() + Number(b.dataset.dir))));
+    dots.forEach((e, i) => e.addEventListener("click", () => go(i)));
+    let hold = false;
+    box.addEventListener("pointerenter", () => hold = true); box.addEventListener("pointerleave", () => hold = false);
+    box.addEventListener("touchstart", () => hold = true, { passive: true });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!hold) go(here() + 1); }, 4500);
+  });
+}
+
 function renderProjects() {
   $("#projectList").innerHTML = PROJECTS.map((p) => `
     <article class="project reveal" id="p-${esc(p.id)}" style="--accent:${esc(p.accent)}">
@@ -154,7 +184,8 @@ function renderProjects() {
         <div class="p-links">${linkButtons(p)}</div>
       </div>
       <div class="p-stage tint-${esc(p.tint || "strong")}">${stage(p)}</div>
-    </article>`).join("");
+    </article>${shotsSlider(p)}`).join("");
+  initSliders();
   observeReveals();
 }
 

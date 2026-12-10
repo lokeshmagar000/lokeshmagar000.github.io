@@ -254,6 +254,20 @@ html[lang="ne"] .p-kicker { letter-spacing: 0; text-transform: none; font-size: 
 .brand-art img { width: min(280px, 70%); border-radius: 24px; }
 .brand-art p { font-size: 24px; line-height: 32px; font-weight: 600; }
 
+/* ---------- Screenshot slider ---------- */
+.shots { margin: 16px 0 56px; }
+.shots-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 0; }
+.shots-track::-webkit-scrollbar { display: none; }
+.shot { flex: none; scroll-snap-align: center; margin: 0; }
+.shot img { height: clamp(220px, 34vw, 380px); width: auto; display: block; border-radius: 12px; border: 1px solid var(--device-edge, rgba(128,128,128,.25)); }
+.shots-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+.shots-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--device-edge, rgba(128,128,128,.35)); background: transparent; color: inherit; cursor: pointer; font-size: 17px; }
+.shots-btn:hover { background: var(--raised, rgba(128,128,128,.12)); }
+.shots-count { font-size: 13px; opacity: .7; min-width: 44px; text-align: center; }
+.shots-dots { display: flex; gap: 7px; align-items: center; }
+.shots-dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(128,128,128,.4); transition: .3s; cursor: pointer; }
+.shots-dots i.on { width: 24px; background: var(--accent, #e5484d); }
+
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 416fr) minmax(0, 736fr); gap: 96px; align-items: center; padding-top: 32px; }
 .portrait { display: grid; gap: 16px; }
